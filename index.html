@@ -107,7 +107,8 @@ $('begin').onclick=()=>{try{if(navigator.audioSession)navigator.audioSession.typ
 document.addEventListener('visibilitychange',()=>{if(ac&&!document.hidden)ac.resume()});
 $('go').onclick=()=>{$('go').disabled=true;$('env').classList.add('open');whoosh(.8,.15);chime();mus=setTimeout(melody,800);
 const r=$('e').getBoundingClientRect();for(let i=0;i<22;i++){const d=document.createElement('i');d.className='p';d.style.cssText=`left:${r.left+r.width*(.25+Math.random()/2)}px;top:${r.top+r.height*.35}px;animation-delay:${.4+Math.random()}s;--x:${Math.random()*160-80}px;--y:${-60-Math.random()*190}px`;document.body.append(d);setTimeout(()=>d.remove(),3500)}
-timers.push(setTimeout(()=>{$('env').classList.add('off');$('end').style.display='block';chime()},2600))};
+timers.push(setTimeout(()=>{$('env').classList.add('off');$('end').style.display='block';chime()},2600));
+if(on)timers.push(setTimeout(()=>{out.gain.setTargetAtTime(0,ac.currentTime,.8);timers.push(setTimeout(()=>clearTimeout(mus),3000))},14000))};
 $('again').onclick=start;
 const msg='Une petite attention de Noël vous attend… Ouvrez votre cadeau : ';
 $('wa').href='https://wa.me/?text='+encodeURIComponent(msg+url());
